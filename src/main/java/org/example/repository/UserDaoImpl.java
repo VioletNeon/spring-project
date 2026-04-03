@@ -1,4 +1,7 @@
-package org.example;
+package org.example.repository;
+
+import org.example.domain.User;
+import org.springframework.stereotype.Repository;
 
 import javax.sql.DataSource;
 import java.sql.*;
@@ -6,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class UserDaoImpl implements UserDao {
     private final DataSource dataSource;
 

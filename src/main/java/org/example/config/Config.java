@@ -1,13 +1,17 @@
-package org.example;
+package org.example.config;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
+
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.PropertySource;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
 
 import javax.sql.DataSource;
+
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
@@ -17,19 +21,43 @@ import java.sql.SQLException;
 import java.sql.Statement;
 
 @Configuration
+@PropertySource("classpath:application.properties")
 public class Config {
+    @Value("${db.url}")
+    private String jdbcUrl;
+
+    @Value("${db.username}")
+    private String username;
+
+    @Value("${db.password}")
+    private String password;
+
+    @Value("${db.driver}")
+    private String driverClassName;
+
+    @Value("${db.pool.size}")
+    private int maximumPoolSize;
+
+    @Value("${db.pool.minIdle}")
+    private int minimumIdle;
+
+    @Value("${db.pool.name}")
+    private String poolName;
+
+    @Value("${db.schema.file}")
+    private String schemaFile;
 
     @Bean
     public HikariConfig dbConnectionPoolConfig() {
         HikariConfig config = new HikariConfig();
 
-        config.setJdbcUrl("jdbc:postgresql://localhost:5433/pgsdb");
-        config.setUsername("pgsuser");
-        config.setPassword("pgspw");
-        config.setMaximumPoolSize(10);
-        config.setMinimumIdle(2);
-        config.setPoolName("DemoHikariCP");
-        config.setDriverClassName("org.postgresql.Driver");
+        config.setJdbcUrl(jdbcUrl);
+        config.setUsername(username);
+        config.setPassword(password);
+        config.setMaximumPoolSize(maximumPoolSize);
+        config.setMinimumIdle(minimumIdle);
+        config.setPoolName(poolName);
+        config.setDriverClassName(driverClassName);
 
         return config;
     }
@@ -64,15 +92,5 @@ public class Config {
         }
 
         return null;
-    }
-
-    @Bean
-    public UserDao userDao(DataSource dataSource) {
-        return new UserDaoImpl(dataSource);
-    }
-
-    @Bean
-    public UserService userService(UserDao userDao) {
-        return new UserServiceImpl(userDao);
     }
 }

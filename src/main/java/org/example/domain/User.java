@@ -1,4 +1,4 @@
-package org.example;
+package org.example.domain;
 
 public class User {
     private Long id;
@@ -29,7 +29,7 @@ public class User {
 
     @Override
     public String toString() {
-        return "User{id=" + id + ", userName='" + username + "'}";
+        return "User{id=" + id + ", username='" + username + "'}";
     }
 
 }

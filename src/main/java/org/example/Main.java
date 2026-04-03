@@ -1,12 +1,16 @@
 package org.example;
 
+import org.example.domain.User;
+import org.example.service.UserService;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;
+import org.springframework.context.annotation.ComponentScan;
 
 import java.util.List;
 
+@ComponentScan
 public class Main {
     public static void main(String[] args) {
-        var context = new AnnotationConfigApplicationContext(Config.class);
+        var context = new AnnotationConfigApplicationContext(Main.class);
         var userService = context.getBean(UserService.class);
 
         userService.registerUser("1user1");

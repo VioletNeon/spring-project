@@ -1,4 +1,6 @@
-package org.example;
+package org.example.service;
+
+import org.example.domain.User;
 
 import java.util.List;
 import java.util.Optional;

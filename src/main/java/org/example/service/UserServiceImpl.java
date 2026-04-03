@@ -1,9 +1,15 @@
-package org.example;
+package org.example.service;
+
+import org.example.domain.User;
+import org.example.repository.UserDao;
+import org.example.exception.ValidationException;
+import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
+@Service
 public class UserServiceImpl implements UserService {
     private final UserDao userDao;
 
