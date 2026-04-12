@@ -1,63 +1,66 @@
 package org.example.service;
 
+import lombok.extern.slf4j.Slf4j;
 import org.example.domain.User;
-import org.example.repository.UserDao;
+import org.example.repository.UserRepository;
 import org.example.exception.ValidationException;
 import org.springframework.stereotype.Service;
+
+import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
+@Slf4j
 @Service
+@RequiredArgsConstructor
 public class UserServiceImpl implements UserService {
-    private final UserDao userDao;
-
-    public UserServiceImpl(UserDao userDao) {
-        this.userDao = userDao;
-    }
+    private final UserRepository userRepository;
 
     @Override
-    public void registerUser(String username) throws ValidationException {
+    public User registerUser(String username) throws ValidationException {
         validateUsername(username);
 
         User user = new User();
         user.setUsername(username);
 
-        userDao.create(user);
+        var savedUser = userRepository.save(user);
 
-        System.out.println("User created: " + user.getUsername());
+        log.info("User created with name {} and id: {}.", savedUser.getUsername(), savedUser.getId());
+
+        return savedUser;
     }
 
     @Override
     public void renameUser(Long id, String newUserName) throws ValidationException {
         validateUsername(newUserName);
-        Optional<User> optionalUser = userDao.findById(id);
+        Optional<User> optionalUser = userRepository.findById(id);
 
         if (optionalUser.isPresent()) {
             User user = optionalUser.get();
             user.setUsername(newUserName);
 
-            userDao.update(user);
-            System.out.println("User updated: " + user.getUsername());
+            userRepository.save(user);
+            log.info("User updated: {}", user.getUsername());
         }
     }
 
     @Override
     public void deleteUser(Long id) {
-        userDao.delete(id);
+        userRepository.deleteById(id);
 
-        System.out.println("User with id: " + id + " is removed");
+        log.info("User with id: {} is removed", id);
     }
 
     @Override
     public Optional<User> getUser(Long id) {
-        return userDao.findById(id);
+        return userRepository.findById(id);
     }
 
     @Override
     public List<User> getAllUsers() {
-        return userDao.findAll();
+        return userRepository.findAll();
     }
 
     private void validateUsername(String username) {
@@ -69,7 +72,7 @@ public class UserServiceImpl implements UserService {
             throw new ValidationException("Username must be at least 3 characters and at most 30 characters long.");
         }
 
-        if (!Pattern.matches("^[a-zA-Z0-9_]+$", username)) {
+        if (!Pattern.matches("^[a-zA-Zа-яА-ЯёЁ0-9_]+$", username)) {
             throw new ValidationException("Username can only contain letters, digits, and underscores.");
         }
     }
