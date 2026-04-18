@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 
 public interface UserService {
-    void registerUser(String username);
+    User registerUser(String username);
 
     void renameUser(Long id, String newUsername);
 
