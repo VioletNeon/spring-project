@@ -1,16 +1,15 @@
 package org.example.utils.mappers;
 
-import lombok.NoArgsConstructor;
-
 import org.example.domain.Product;
 import org.example.dto.ProductDto;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 import java.util.stream.Collectors;
 
-@NoArgsConstructor
+@Component
 public class ProductDtoMapper {
-    public static ProductDto toDto(Product p) {
+    public ProductDto toDto(Product p) {
         if (p == null) return null;
 
         return new ProductDto(
@@ -21,13 +20,13 @@ public class ProductDtoMapper {
         );
     }
 
-    public static List<ProductDto> toDtoList(List<Product> products) {
+    public List<ProductDto> toDtoList(List<Product> products) {
         if (products == null) {
             return List.of();
         }
 
         return products.stream()
-                .map(ProductDtoMapper::toDto)
+                .map(this::toDto)
                 .collect(Collectors.toList());
     }
 }
