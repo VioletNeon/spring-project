@@ -10,7 +10,6 @@ import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.regex.Pattern;
 
 @Slf4j
 @Service
@@ -20,8 +19,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User registerUser(String username) throws ValidationException {
-        validateUsername(username);
-
         User user = new User();
         user.setUsername(username);
 
@@ -34,7 +31,6 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public void renameUser(Long id, String newUserName) throws ValidationException {
-        validateUsername(newUserName);
         Optional<User> optionalUser = userRepository.findById(id);
 
         if (optionalUser.isPresent()) {
@@ -61,19 +57,5 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<User> getAllUsers() {
         return userRepository.findAll();
-    }
-
-    private void validateUsername(String username) {
-        if (username == null || username.isEmpty()) {
-            throw new ValidationException("Username must not be empty.");
-        }
-
-        if (username.length() < 3 || username.length() > 30) {
-            throw new ValidationException("Username must be at least 3 characters and at most 30 characters long.");
-        }
-
-        if (!Pattern.matches("^[a-zA-Zа-яА-ЯёЁ0-9_]+$", username)) {
-            throw new ValidationException("Username can only contain letters, digits, and underscores.");
-        }
     }
 }
