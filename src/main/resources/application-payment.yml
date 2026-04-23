@@ -1,0 +1,12 @@
+server:
+  port: 8787
+
+flyway:
+  locations: classpath:db.migration.payment
+
+integrations:
+  executors:
+    product-executor-client:
+      url: "http://localhost:8989/api/v1/products"
+      connect-timeout: 1s
+      read-timeout: 30s

@@ -5,7 +5,6 @@ import lombok.RequiredArgsConstructor;
 import org.example.dto.ProductDto;
 import org.example.service.ProductService;
 import org.example.utils.mappers.ProductDtoMapper;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,9 +25,7 @@ public class ProductController {
     }
 
     @GetMapping("/user/{userId}")
-    public ResponseEntity<List<ProductDto>> getProductsByUserId(@PathVariable Long userId) {
-        List<ProductDto> products = productDtoMapper.toDtoList(productService.getProductsByUserId(userId));
-
-        return ResponseEntity.ok(products);
+    public List<ProductDto> getProductsByUserId(@PathVariable Long userId) {
+        return productDtoMapper.toDtoList(productService.getProductsByUserId(userId));
     }
 }
