@@ -9,7 +9,7 @@ import java.time.LocalDateTime;
 @Setter
 public class ResourceErrorDto {
     private LocalDateTime timestamp = LocalDateTime.now();
-    private int status;
+    private Integer status;
     private String error;
     private String message;
     private String path;
